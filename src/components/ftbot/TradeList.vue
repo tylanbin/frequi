@@ -278,7 +278,7 @@ const rowSelection = computed({
     <div v-if="showFilter" class="flex justify-end gap-2 p-2">
       <UInput v-model="filterText" placeholder="Filter" class="w-64" />
     </div>
-    <div v-if="!activeTrades" class="flex justify-end border-t border-default pt-2">
+    <div v-if="!activeTrades" class="flex justify-end border-t border-default p-2">
       <UPagination
         :page="(tradesTable?.tableApi?.getState().pagination.pageIndex || 0) + 1"
         :items-per-page="tradesTable?.tableApi?.getState().pagination.pageSize"
