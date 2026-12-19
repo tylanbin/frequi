@@ -27,6 +27,16 @@ function scrollToBottom() {
     scrollContainer.value.scrollTop = scrollContainer.value.scrollHeight;
   }
 }
+
+const filteredLogs = computed(() => {
+  const excludedLoggers = [
+    'uvicorn.error',
+    'freqtrade.rpc.api_server.ws.channel',
+  ];
+  return botStore.activeBot.lastLogs.filter(
+    (log) => !excludedLoggers.includes(log[2])
+  );
+});
 </script>
 
 <template>
@@ -36,11 +46,11 @@ function scrollToBottom() {
       class="border border-neutral-500 p-1 text-start text-sm pb-5 w-full h-full overflow-auto"
     >
       <pre
-        v-for="(log, index) in botStore.activeBot.lastLogs"
+        v-for="(log, index) in filteredLogs"
         :key="index"
         class="m-0 overflow-visible"
         style="line-height: unset"
-      ><span class="text-neutral-600 dark:text-neutral-400">{{ log[0] }} <span :class="getLogColor(log[3])">{{ log[3].padEnd(7, ' ') }}</span> {{ log[2] }} - </span
+      ><span class="text-neutral-600 dark:text-neutral-400">{{ log[0] }} <span :class="getLogColor(log[3])">{{ log[3].padEnd(7, ' ') }}</span> {{ log[2].slice(0, 20).padEnd(20, ' ') }} - </span
       ><span class="dark:text-neutral-200">{{ log[4] }}</span
         ></pre>
     </div>
